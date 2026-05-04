@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Salesforce QA – Home</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        .logo { font-size: 42px; margin-bottom: 12px; }
+        h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.3px; }
+        .sub { font-size: 14px; color: #64748b; margin-top: 6px; margin-bottom: 48px; }
+
+        .cards {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 36px 40px;
+            text-align: center;
+            width: 220px;
+            transition: transform .15s, border-color .15s;
+            text-decoration: none;
+            color: #fff;
+            display: block;
+        }
+        .card:hover { transform: translateY(-4px); border-color: #60a5fa; }
+        .card .icon { font-size: 40px; margin-bottom: 16px; }
+        .card h2 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+        .card p { font-size: 13px; color: #94a3b8; line-height: 1.5; }
+        .card.blue  { border-top: 3px solid #3b82f6; }
+        .card.green { border-top: 3px solid #22c55e; }
+
+        .footer { margin-top: 52px; font-size: 12px; color: #334155; }
+    </style>
+</head>
+<body>
+    <div class="logo">🧪</div>
+    <h1>Salesforce QA Portal</h1>
+    <p class="sub">Sandbox: mmfsl--fesqa</p>
+
+    <div class="cards">
+        <a href="reports/dashboards/index.html" class="card blue">
+            <div class="icon">📊</div>
+            <h2>Dashboard</h2>
+            <p>All test run history with pass/fail summary per run</p>
+        </a>
+        <a href="reports/html/index.html" class="card green">
+            <div class="icon">📋</div>
+            <h2>Report</h2>
+            <p>Latest Playwright test results with pass/fail details</p>
+        </a>
+    </div>
+
+    <div class="footer">Double-click Home.html anytime to open this page</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Playwright output
+test-results/
+reports/
+allure-results/
+playwright-report/
+
+# Auth session (contains live Salesforce tokens)
+.auth/
+
+# Environment secrets
+.env
+.env.*
+
+# TypeScript build output
+dist/
+*.js.map
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/settings.json
+.idea/
