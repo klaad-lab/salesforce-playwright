@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 import { urls } from './data/urls';
+import { config } from 'dotenv';
+config(); // loads .env into process.env
 
 export default defineConfig({
   globalSetup: './utils/globalSetup',
@@ -13,6 +15,7 @@ export default defineConfig({
     ['json', { outputFile: 'reports/results.json' }],
     ['allure-playwright', { outputFolder: 'allure-results', suiteTitle: true }],
     ['list'],
+    ['./utils/slackReporter.ts'],
   ],
   use: {
     baseURL: urls.sandbox.login,
