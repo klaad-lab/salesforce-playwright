@@ -19,6 +19,18 @@ export interface LayoutSection {
     fields: string[];
 }
 
+const credCache = new Map<string, string>();
+
+function getAccessToken(alias: string): string {
+    if (credCache.has(alias)) return credCache.get(alias)!;
+    const raw = execSync(`sf org display --target-org ${alias} --json`, { encoding: 'utf-8' });
+    const clean = raw.replace(/\x1B\[[0-9;]*m/g, '');
+    const json = JSON.parse(clean.match(/\{[\s\S]*\}/)![0]);
+    const token = json.result.accessToken as string;
+    credCache.set(alias, token);
+    return token;
+}
+
 export class FieldVerificationPage {
     private accessToken: string;
     private instanceUrl: string;
@@ -26,10 +38,7 @@ export class FieldVerificationPage {
 
     constructor(request: APIRequestContext, alias: string = org.sandbox.alias) {
         this.request = request;
-        const raw = execSync(`sf org display --target-org ${alias} --json`, { encoding: 'utf-8' });
-        const clean = raw.replace(/\x1B\[[0-9;]*m/g, '');
-        const json = JSON.parse(clean.match(/\{[\s\S]*\}/)![0]);
-        this.accessToken = json.result.accessToken;
+        this.accessToken = getAccessToken(alias);
         this.instanceUrl = urls.sandbox.instance;
     }
 
